@@ -4,6 +4,9 @@ import { FormEvent, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 
+const inputClass =
+  "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500";
+
 export default function EditUserPage() {
   const params = useParams();
   const id = params.id as string;
@@ -15,7 +18,9 @@ export default function EditUserPage() {
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [currentPhoto, setCurrentPhoto] = useState("");
+  const [currentDocument, setCurrentDocument] = useState("");
   const [photo, setPhoto] = useState<File | null>(null);
+  const [document, setDocument] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
@@ -34,6 +39,7 @@ export default function EditUserPage() {
         setPhone(data.user.phone || "");
         setNotes(data.user.notes || "");
         setCurrentPhoto(data.user.photo || "");
+        setCurrentDocument(data.user.document || "");
       } catch {
         setError("Unable to reach server");
       } finally {
@@ -56,6 +62,7 @@ export default function EditUserPage() {
       formData.append("notes", notes);
       if (password) formData.append("password", password);
       if (photo) formData.append("photo", photo);
+      if (document) formData.append("document", document);
 
       const res = await apiFetch(`/api/users/${id}`, {
         method: "PUT",
@@ -97,7 +104,7 @@ export default function EditUserPage() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
+            className={inputClass}
           />
         </div>
 
@@ -109,7 +116,7 @@ export default function EditUserPage() {
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
+            className={inputClass}
           />
         </div>
 
@@ -124,7 +131,7 @@ export default function EditUserPage() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
+            className={inputClass}
             placeholder="••••••••"
           />
         </div>
@@ -137,7 +144,7 @@ export default function EditUserPage() {
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
+            className={inputClass}
           />
         </div>
 
@@ -149,7 +156,7 @@ export default function EditUserPage() {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={currentPhoto}
-              alt="Current"
+              alt="Current photo"
               className="mb-2 h-16 w-16 rounded-full object-cover"
             />
           )}
@@ -163,13 +170,33 @@ export default function EditUserPage() {
 
         <div>
           <label className="mb-1 block text-sm font-medium text-slate-700">
+            Document (image)
+          </label>
+          {currentDocument && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={currentDocument}
+              alt="Current document"
+              className="mb-2 h-24 w-auto max-w-full rounded-lg border border-slate-200 object-contain"
+            />
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setDocument(e.target.files?.[0] || null)}
+            className="block w-full text-sm text-slate-600"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm font-medium text-slate-700">
             Basic Notes
           </label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500"
+            className={inputClass}
           />
         </div>
 

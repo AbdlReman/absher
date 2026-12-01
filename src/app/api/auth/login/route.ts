@@ -86,6 +86,7 @@ export async function POST(req: NextRequest) {
         username: user.username,
         phone: user.phone,
         photo: user.photo,
+        document: user.document,
         notes: user.notes,
         role: "user",
       },

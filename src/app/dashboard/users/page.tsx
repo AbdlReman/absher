@@ -10,6 +10,7 @@ type UserRow = {
   username: string;
   phone: string;
   photo?: string;
+  document?: string;
   notes?: string;
 };
 
@@ -78,6 +79,7 @@ export default function UsersPage() {
           <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
             <tr>
               <th className="px-4 py-3 font-medium">Photo</th>
+              <th className="px-4 py-3 font-medium">Document</th>
               <th className="px-4 py-3 font-medium">Full Name</th>
               <th className="px-4 py-3 font-medium">Username / ID</th>
               <th className="px-4 py-3 font-medium">Phone</th>
@@ -88,13 +90,13 @@ export default function UsersPage() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
                   Loading...
                 </td>
               </tr>
             ) : users.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
                   No users yet. Add your first user.
                 </td>
               </tr>
@@ -116,6 +118,18 @@ export default function UsersPage() {
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-xs text-slate-500">
                         N/A
                       </div>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    {user.document ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={user.document}
+                        alt="Document"
+                        className="h-10 w-14 rounded object-cover"
+                      />
+                    ) : (
+                      <span className="text-xs text-slate-400">—</span>
                     )}
                   </td>
                   <td className="px-4 py-3 font-medium text-slate-900">

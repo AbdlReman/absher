@@ -6,7 +6,8 @@ export interface IUser extends Document {
   username: string; // also used as ID Number
   password: string;
   phone: string;
-  photo?: string;
+  photo?: string; // Cloudinary URL
+  document?: string; // Cloudinary URL (document image)
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -25,6 +26,7 @@ const UserSchema = new Schema<IUser>(
     password: { type: String, required: true },
     phone: { type: String, required: true, trim: true },
     photo: { type: String, default: "" },
+    document: { type: String, default: "" },
     notes: { type: String, default: "" },
   },
   { timestamps: true }

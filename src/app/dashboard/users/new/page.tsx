@@ -15,6 +15,7 @@ export default function NewUserPage() {
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [photo, setPhoto] = useState<File | null>(null);
+  const [document, setDocument] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -31,6 +32,7 @@ export default function NewUserPage() {
       formData.append("phone", phone);
       formData.append("notes", notes);
       if (photo) formData.append("photo", photo);
+      if (document) formData.append("document", document);
 
       const res = await apiFetch("/api/users", {
         method: "POST",
@@ -125,6 +127,22 @@ export default function NewUserPage() {
             onChange={(e) => setPhoto(e.target.files?.[0] || null)}
             className="block w-full text-sm text-slate-600"
           />
+          <p className="mt-1 text-xs text-slate-400">Uploaded to Cloudinary</p>
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm font-medium text-slate-700">
+            Document (image)
+          </label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setDocument(e.target.files?.[0] || null)}
+            className="block w-full text-sm text-slate-600"
+          />
+          <p className="mt-1 text-xs text-slate-400">
+            ID / document image — uploaded to Cloudinary
+          </p>
         </div>
 
         <div>

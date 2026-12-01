@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
 import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { getAuthFromRequest, hashPassword } from "@/lib/auth";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 
 /** Require admin JWT for user management */
 function requireAdmin(req: NextRequest) {
@@ -37,7 +36,7 @@ export async function GET(req: NextRequest) {
 
 /**
  * POST /api/users — create user (admin only)
- * Accepts multipart/form-data for photo upload
+ * Photo + document images upload to Cloudinary
  */
 export async function POST(req: NextRequest) {
   if (!requireAdmin(req)) {
@@ -56,6 +55,7 @@ export async function POST(req: NextRequest) {
     const phone = String(formData.get("phone") || "").trim();
     const notes = String(formData.get("notes") || "").trim();
     const photoFile = formData.get("photo") as File | null;
+    const documentFile = formData.get("document") as File | null;
 
     if (!fullName || !username || !password || !phone) {
       return NextResponse.json(
@@ -72,16 +72,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let photoPath = "";
+    let photoUrl = "";
     if (photoFile && photoFile.size > 0) {
-      const bytes = await photoFile.arrayBuffer();
-      const buffer = Buffer.from(bytes);
-      const ext = path.extname(photoFile.name) || ".jpg";
-      const fileName = `${Date.now()}-${username}${ext}`;
-      const uploadDir = path.join(process.cwd(), "public", "uploads");
-      await mkdir(uploadDir, { recursive: true });
-      await writeFile(path.join(uploadDir, fileName), buffer);
-      photoPath = `/uploads/${fileName}`;
+      photoUrl = await uploadToCloudinary(photoFile, "absher/photos");
+    }
+
+    let documentUrl = "";
+    if (documentFile && documentFile.size > 0) {
+      documentUrl = await uploadToCloudinary(documentFile, "absher/documents");
     }
 
     const hashed = await hashPassword(password);
@@ -91,7 +89,8 @@ export async function POST(req: NextRequest) {
       password: hashed,
       phone,
       notes,
-      photo: photoPath,
+      photo: photoUrl,
+      document: documentUrl,
     });
 
     return NextResponse.json(
@@ -102,6 +101,7 @@ export async function POST(req: NextRequest) {
           username: user.username,
           phone: user.phone,
           photo: user.photo,
+          document: user.document,
           notes: user.notes,
         },
       },

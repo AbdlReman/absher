@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
 import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { getAuthFromRequest, hashPassword } from "@/lib/auth";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 
 function requireAdmin(req: NextRequest) {
   const auth = getAuthFromRequest(req);
@@ -40,7 +39,7 @@ export async function GET(req: NextRequest, context: RouteContext) {
 
 /**
  * PUT /api/users/[id] — update user (admin only)
- * Accepts multipart/form-data
+ * Photo + document images upload to Cloudinary
  */
 export async function PUT(req: NextRequest, context: RouteContext) {
   if (!requireAdmin(req)) {
@@ -65,6 +64,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
     const phone = String(formData.get("phone") || "").trim();
     const notes = String(formData.get("notes") || "").trim();
     const photoFile = formData.get("photo") as File | null;
+    const documentFile = formData.get("document") as File | null;
 
     if (fullName) user.fullName = fullName;
     if (phone) user.phone = phone;
@@ -86,14 +86,14 @@ export async function PUT(req: NextRequest, context: RouteContext) {
     }
 
     if (photoFile && photoFile.size > 0) {
-      const bytes = await photoFile.arrayBuffer();
-      const buffer = Buffer.from(bytes);
-      const ext = path.extname(photoFile.name) || ".jpg";
-      const fileName = `${Date.now()}-${user.username}${ext}`;
-      const uploadDir = path.join(process.cwd(), "public", "uploads");
-      await mkdir(uploadDir, { recursive: true });
-      await writeFile(path.join(uploadDir, fileName), buffer);
-      user.photo = `/uploads/${fileName}`;
+      user.photo = await uploadToCloudinary(photoFile, "absher/photos");
+    }
+
+    if (documentFile && documentFile.size > 0) {
+      user.document = await uploadToCloudinary(
+        documentFile,
+        "absher/documents"
+      );
     }
 
     await user.save();
@@ -105,6 +105,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
         username: user.username,
         phone: user.phone,
         photo: user.photo,
+        document: user.document,
         notes: user.notes,
       },
     });
