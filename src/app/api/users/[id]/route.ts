@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { getAuthFromRequest, hashPassword } from "@/lib/auth";
-import { uploadToCloudinary } from "@/lib/cloudinary";
+import { uploadImage } from "@/lib/uploads";
+import { isDuplicateKeyError, toErrorResponse } from "@/lib/server-error";
 
 function requireAdmin(req: NextRequest) {
   const auth = getAuthFromRequest(req);
@@ -29,17 +30,13 @@ export async function GET(req: NextRequest, context: RouteContext) {
     }
     return NextResponse.json({ user });
   } catch (err) {
-    console.error("Get user error:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return toErrorResponse("Get user error:", err);
   }
 }
 
 /**
  * PUT /api/users/[id] — update user (admin only)
- * Photo + document images upload to Cloudinary
+ * Photo + document images are stored in R2
  */
 export async function PUT(req: NextRequest, context: RouteContext) {
   if (!requireAdmin(req)) {
@@ -86,14 +83,11 @@ export async function PUT(req: NextRequest, context: RouteContext) {
     }
 
     if (photoFile && photoFile.size > 0) {
-      user.photo = await uploadToCloudinary(photoFile, "absher/photos");
+      user.photo = await uploadImage(photoFile, "photos");
     }
 
     if (documentFile && documentFile.size > 0) {
-      user.document = await uploadToCloudinary(
-        documentFile,
-        "absher/documents"
-      );
+      user.document = await uploadImage(documentFile, "documents");
     }
 
     await user.save();
@@ -110,11 +104,13 @@ export async function PUT(req: NextRequest, context: RouteContext) {
       },
     });
   } catch (err) {
-    console.error("Update user error:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    if (isDuplicateKeyError(err)) {
+      return NextResponse.json(
+        { error: "Username / ID Number already exists" },
+        { status: 409 }
+      );
+    }
+    return toErrorResponse("Update user error:", err);
   }
 }
 
@@ -135,10 +131,6 @@ export async function DELETE(req: NextRequest, context: RouteContext) {
     }
     return NextResponse.json({ message: "User deleted" });
   } catch (err) {
-    console.error("Delete user error:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return toErrorResponse("Delete user error:", err);
   }
 }

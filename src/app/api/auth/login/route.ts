@@ -6,6 +6,7 @@ import {
   isAdminCredentials,
   signToken,
 } from "@/lib/auth";
+import { toErrorResponse } from "@/lib/server-error";
 
 /**
  * POST /api/auth/login
@@ -92,10 +93,6 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (err) {
-    console.error("Login error:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return toErrorResponse("Login error:", err);
   }
 }

@@ -6,8 +6,8 @@ export interface IUser extends Document {
   username: string; // also used as ID Number
   password: string;
   phone: string;
-  photo?: string; // Cloudinary URL
-  document?: string; // Cloudinary URL (document image)
+  photo?: string; // App URL for the R2 object
+  document?: string; // App URL for the R2 object (document image)
   notes?: string;
   createdAt: Date;
   updatedAt: Date;

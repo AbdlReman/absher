@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { getAuthFromRequest } from "@/lib/auth";
+import { toErrorResponse } from "@/lib/server-error";
 
 /**
  * GET /api/users/me
@@ -34,10 +35,6 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err) {
-    console.error("Get me error:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return toErrorResponse("Get me error:", err);
   }
 }
