@@ -16,5 +16,9 @@
   ],
   "images": {
     "binding": "IMAGES"
+  },
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "https://absher.absher-oficial.workers.dev",
+    "CLOUDINARY_CLOUD_NAME": "bapga3gc"
   }
 }
