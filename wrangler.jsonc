@@ -17,17 +17,40 @@
   "images": {
     "binding": "IMAGES"
   },
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "absher-uploads"
+    }
+  ],
   "vars": {
-    "NEXT_PUBLIC_APP_URL": "https://absher.absher-oficial.workers.dev",
-    "CLOUDINARY_CLOUD_NAME": "bapga3gc"
+    "NEXT_PUBLIC_APP_URL": "https://absher.absher-oficial.workers.dev"
   },
   "previews": {
     "vars": {
-      "NEXT_PUBLIC_APP_URL": "https://absher.absher-oficial.workers.dev",
-      "CLOUDINARY_CLOUD_NAME": "bapga3gc"
+      "NEXT_PUBLIC_APP_URL": "https://absher.absher-oficial.workers.dev"
     },
     "images": {
       "binding": "IMAGES"
+    },
+    "r2_buckets": [
+      {
+        "binding": "UPLOADS",
+        "bucket_name": "absher-uploads"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
     }
   }
 }

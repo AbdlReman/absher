@@ -127,7 +127,7 @@ export default function NewUserPage() {
             onChange={(e) => setPhoto(e.target.files?.[0] || null)}
             className="block w-full text-sm text-slate-600"
           />
-          <p className="mt-1 text-xs text-slate-400">Uploaded to Cloudinary</p>
+          <p className="mt-1 text-xs text-slate-400">Stored with the app</p>
         </div>
 
         <div>
@@ -141,7 +141,7 @@ export default function NewUserPage() {
             className="block w-full text-sm text-slate-600"
           />
           <p className="mt-1 text-xs text-slate-400">
-            ID / document image — uploaded to Cloudinary
+            ID / document image — stored with the app
           </p>
         </div>
 

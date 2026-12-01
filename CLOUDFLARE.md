@@ -13,12 +13,15 @@ You must use the OpenNext Cloudflare adapter.
 
 ## Required build / runtime variables
 
-Plain-text values live in `wrangler.jsonc` under `vars`. `wrangler deploy` replaces dashboard plain-text variables with that block, so these two stay set on production deploys:
+Plain-text values live in `wrangler.jsonc` under `vars`. `wrangler deploy` replaces dashboard plain-text variables with that block, so this stays set on production deploys:
 
 - `NEXT_PUBLIC_APP_URL` — `https://absher.absher-oficial.workers.dev`
-- `CLOUDINARY_CLOUD_NAME` — `bapga3gc`
 
-Branch builds run `npx wrangler preview`. Previews do not inherit `vars` or the Images binding, so the same non-secret values are repeated under `previews`, with `images.binding` set to `IMAGES`.
+Branch builds run `npx wrangler preview`. Previews do not inherit `vars`, the Images binding, or R2 bindings, so those are repeated under `previews`.
+
+Workers Observability (logs and traces) is enabled in `wrangler.jsonc`. `console.error` from the Worker is captured in the Cloudflare dashboard. Preview deployments use the same top-level observability settings.
+
+Photo and document uploads use the R2 binding `UPLOADS` (bucket `absher-uploads`), including for previews. Create that bucket before deploying. The Worker stores each file with `env.UPLOADS` and saves a URL on `NEXT_PUBLIC_APP_URL`, served by `GET /api/files/...`. Cloudinary is not used.
 
 Secrets are encrypted and are not removed by deploy. Set them in Cloudflare → Workers → absher → Settings → Variables (type Secret), or with `npx wrangler secret put <NAME>`. Do not add them to the repo or to `vars`:
 
@@ -26,8 +29,6 @@ Secrets are encrypted and are not removed by deploy. Set them in Cloudflare → 
 - `JWT_SECRET`
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD`
-- `CLOUDINARY_API_KEY`
-- `CLOUDINARY_API_SECRET`
 
 ## Local deploy (optional)
 
