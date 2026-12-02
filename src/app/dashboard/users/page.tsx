@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
+import { isPdfUrl } from "@/lib/media-url";
 
 type UserRow = {
   _id: string;
@@ -122,12 +123,23 @@ export default function UsersPage() {
                   </td>
                   <td className="px-4 py-3">
                     {user.document ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={user.document}
-                        alt="Document"
-                        className="h-10 w-14 rounded object-cover"
-                      />
+                      isPdfUrl(user.document) ? (
+                        <a
+                          href={user.document}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-sm text-slate-700 underline"
+                        >
+                          PDF
+                        </a>
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={user.document}
+                          alt="Document"
+                          className="h-10 w-14 rounded object-cover"
+                        />
+                      )
                     ) : (
                       <span className="text-xs text-slate-400">—</span>
                     )}

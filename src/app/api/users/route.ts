@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { getAuthFromRequest, hashPassword } from "@/lib/auth";
-import { uploadImage } from "@/lib/uploads";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 import { isDuplicateKeyError, toErrorResponse } from "@/lib/server-error";
 
 /** Require admin JWT for user management */
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
 
 /**
  * POST /api/users — create user (admin only)
- * Photo + document images are stored in R2
+ * Photo and document files upload to Cloudinary. The stored value is secure_url.
  */
 export async function POST(req: NextRequest) {
   if (!requireAdmin(req)) {
@@ -70,13 +70,25 @@ export async function POST(req: NextRequest) {
     }
 
     let photoUrl = "";
+    let photoPublicId = "";
     if (photoFile && photoFile.size > 0) {
-      photoUrl = await uploadImage(photoFile, "photos");
+      const uploaded = await uploadToCloudinary(photoFile, "absher/photos", "photo");
+      photoUrl = uploaded.secureUrl;
+      photoPublicId = uploaded.publicId;
     }
 
     let documentUrl = "";
+    let documentPublicId = "";
+    let documentResourceType = "";
     if (documentFile && documentFile.size > 0) {
-      documentUrl = await uploadImage(documentFile, "documents");
+      const uploaded = await uploadToCloudinary(
+        documentFile,
+        "absher/documents",
+        "document"
+      );
+      documentUrl = uploaded.secureUrl;
+      documentPublicId = uploaded.publicId;
+      documentResourceType = uploaded.resourceType;
     }
 
     const hashed = await hashPassword(password);
@@ -87,7 +99,10 @@ export async function POST(req: NextRequest) {
       phone,
       notes,
       photo: photoUrl,
+      photoPublicId,
       document: documentUrl,
+      documentPublicId,
+      documentResourceType,
     });
 
     return NextResponse.json(
@@ -98,7 +113,10 @@ export async function POST(req: NextRequest) {
           username: user.username,
           phone: user.phone,
           photo: user.photo,
+          photoPublicId: user.photoPublicId,
           document: user.document,
+          documentPublicId: user.documentPublicId,
+          documentResourceType: user.documentResourceType,
           notes: user.notes,
         },
       },

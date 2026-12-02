@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { getAuthFromRequest, hashPassword } from "@/lib/auth";
-import { uploadImage } from "@/lib/uploads";
+import {
+  destroyCloudinaryAsset,
+  uploadToCloudinary,
+} from "@/lib/cloudinary";
 import { isDuplicateKeyError, toErrorResponse } from "@/lib/server-error";
 
 function requireAdmin(req: NextRequest) {
@@ -36,7 +39,7 @@ export async function GET(req: NextRequest, context: RouteContext) {
 
 /**
  * PUT /api/users/[id] — update user (admin only)
- * Photo + document images are stored in R2
+ * Photo and document files upload to Cloudinary. The stored value is secure_url.
  */
 export async function PUT(req: NextRequest, context: RouteContext) {
   if (!requireAdmin(req)) {
@@ -83,11 +86,29 @@ export async function PUT(req: NextRequest, context: RouteContext) {
     }
 
     if (photoFile && photoFile.size > 0) {
-      user.photo = await uploadImage(photoFile, "photos");
+      const uploaded = await uploadToCloudinary(photoFile, "absher/photos", "photo");
+      const previousId = user.photoPublicId;
+      user.photo = uploaded.secureUrl;
+      user.photoPublicId = uploaded.publicId;
+      if (previousId && previousId !== uploaded.publicId) {
+        await destroyCloudinaryAsset(previousId, "image");
+      }
     }
 
     if (documentFile && documentFile.size > 0) {
-      user.document = await uploadImage(documentFile, "documents");
+      const uploaded = await uploadToCloudinary(
+        documentFile,
+        "absher/documents",
+        "document"
+      );
+      const previousId = user.documentPublicId;
+      const previousType = user.documentResourceType || "image";
+      user.document = uploaded.secureUrl;
+      user.documentPublicId = uploaded.publicId;
+      user.documentResourceType = uploaded.resourceType;
+      if (previousId && previousId !== uploaded.publicId) {
+        await destroyCloudinaryAsset(previousId, previousType);
+      }
     }
 
     await user.save();
@@ -99,7 +120,10 @@ export async function PUT(req: NextRequest, context: RouteContext) {
         username: user.username,
         phone: user.phone,
         photo: user.photo,
+        photoPublicId: user.photoPublicId,
         document: user.document,
+        documentPublicId: user.documentPublicId,
+        documentResourceType: user.documentResourceType,
         notes: user.notes,
       },
     });
@@ -125,10 +149,22 @@ export async function DELETE(req: NextRequest, context: RouteContext) {
   try {
     const { id } = await context.params;
     await connectDB();
-    const user = await User.findByIdAndDelete(id);
+    const user = await User.findById(id);
     if (!user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
+
+    if (user.photoPublicId) {
+      await destroyCloudinaryAsset(user.photoPublicId, "image");
+    }
+    if (user.documentPublicId) {
+      await destroyCloudinaryAsset(
+        user.documentPublicId,
+        user.documentResourceType || "image"
+      );
+    }
+
+    await user.deleteOne();
     return NextResponse.json({ message: "User deleted" });
   } catch (err) {
     return toErrorResponse("Delete user error:", err);

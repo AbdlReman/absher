@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
+import { isPdfUrl } from "@/lib/media-url";
 
 const inputClass =
   "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500";
@@ -170,19 +171,29 @@ export default function EditUserPage() {
 
         <div>
           <label className="mb-1 block text-sm font-medium text-slate-700">
-            Document (image)
+            Document (image or PDF)
           </label>
-          {currentDocument && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={currentDocument}
-              alt="Current document"
-              className="mb-2 h-24 w-auto max-w-full rounded-lg border border-slate-200 object-contain"
-            />
-          )}
+          {currentDocument &&
+            (isPdfUrl(currentDocument) ? (
+              <a
+                href={currentDocument}
+                target="_blank"
+                rel="noreferrer"
+                className="mb-2 inline-block text-sm text-slate-700 underline"
+              >
+                View current PDF
+              </a>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={currentDocument}
+                alt="Current document"
+                className="mb-2 h-24 w-auto max-w-full rounded-lg border border-slate-200 object-contain"
+              />
+            ))}
           <input
             type="file"
-            accept="image/*"
+            accept="image/*,.pdf,application/pdf"
             onChange={(e) => setDocument(e.target.files?.[0] || null)}
             className="block w-full text-sm text-slate-600"
           />

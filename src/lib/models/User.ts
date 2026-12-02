@@ -6,8 +6,11 @@ export interface IUser extends Document {
   username: string; // also used as ID Number
   password: string;
   phone: string;
-  photo?: string; // App URL for the R2 object
-  document?: string; // App URL for the R2 object (document image)
+  photo?: string; // Cloudinary secure_url
+  photoPublicId?: string;
+  document?: string; // Cloudinary secure_url (image or PDF)
+  documentPublicId?: string;
+  documentResourceType?: string;
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -26,7 +29,10 @@ const UserSchema = new Schema<IUser>(
     password: { type: String, required: true },
     phone: { type: String, required: true, trim: true },
     photo: { type: String, default: "" },
+    photoPublicId: { type: String, default: "" },
     document: { type: String, default: "" },
+    documentPublicId: { type: String, default: "" },
+    documentResourceType: { type: String, default: "" },
     notes: { type: String, default: "" },
   },
   { timestamps: true }
