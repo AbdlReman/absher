@@ -19,12 +19,14 @@
   },
   "vars": {
     "NEXT_PUBLIC_APP_URL": "https://absher.absher-oficial.workers.dev",
-    "CLOUDINARY_CLOUD_NAME": "bapga3gc"
+    "CLOUDINARY_CLOUD_NAME": "bapga3gc",
+    "NEXT_PUBLIC_APK_URL": ""
   },
   "previews": {
     "vars": {
       "NEXT_PUBLIC_APP_URL": "https://absher.absher-oficial.workers.dev",
-      "CLOUDINARY_CLOUD_NAME": "bapga3gc"
+      "CLOUDINARY_CLOUD_NAME": "bapga3gc",
+      "NEXT_PUBLIC_APK_URL": ""
     },
     "images": {
       "binding": "IMAGES"

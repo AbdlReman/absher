@@ -1,40 +1,21 @@
 import { NextResponse } from "next/server";
-import { existsSync } from "fs";
-import path from "path";
-import { readFile } from "fs/promises";
+import { getApkUrl } from "@/lib/urls";
 
 /**
  * GET /api/apk
- * Serves the mobile APK from public/apk/app-release.apk
- * Place your built Expo APK at: admin/public/apk/app-release.apk
+ * Redirects to the APK download URL.
+ * Works on Cloudflare Workers (no filesystem read).
+ *
+ * Set NEXT_PUBLIC_APK_URL for an external APK (e.g. Cloudinary raw upload),
+ * otherwise uses /apk/app-release.apk on this site.
  */
 export async function GET() {
-  const apkPath = path.join(
-    process.cwd(),
-    "public",
-    "apk",
-    "app-release.apk"
-  );
+  const apkUrl = getApkUrl();
 
-  if (!existsSync(apkPath)) {
-    return NextResponse.json(
-      {
-        error:
-          "APK not found. Build the Expo app and place app-release.apk in public/apk/",
-        downloadUrl: "/apk/app-release.apk",
-      },
-      { status: 404 }
-    );
-  }
-
-  const fileBuffer = await readFile(apkPath);
-
-  return new NextResponse(fileBuffer, {
-    status: 200,
+  return NextResponse.redirect(apkUrl, {
+    status: 302,
     headers: {
-      "Content-Type": "application/vnd.android.package-archive",
-      "Content-Disposition": 'attachment; filename="absher-app.apk"',
-      "Content-Length": String(fileBuffer.length),
+      "Cache-Control": "no-store",
     },
   });
 }
