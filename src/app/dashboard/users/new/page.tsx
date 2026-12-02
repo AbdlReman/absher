@@ -127,21 +127,21 @@ export default function NewUserPage() {
             onChange={(e) => setPhoto(e.target.files?.[0] || null)}
             className="block w-full text-sm text-slate-600"
           />
-          <p className="mt-1 text-xs text-slate-400">Stored with the app</p>
+          <p className="mt-1 text-xs text-slate-400">Uploaded to Cloudinary</p>
         </div>
 
         <div>
           <label className="mb-1 block text-sm font-medium text-slate-700">
-            Document (image)
+            Document (image or PDF)
           </label>
           <input
             type="file"
-            accept="image/*"
+            accept="image/*,.pdf,application/pdf"
             onChange={(e) => setDocument(e.target.files?.[0] || null)}
             className="block w-full text-sm text-slate-600"
           />
           <p className="mt-1 text-xs text-slate-400">
-            ID / document image — stored with the app
+            ID image or PDF — uploaded to Cloudinary
           </p>
         </div>
 

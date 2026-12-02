@@ -30,7 +30,10 @@ export async function GET(req: NextRequest) {
         username: user.username,
         phone: user.phone,
         photo: user.photo,
+        photoPublicId: user.photoPublicId,
         document: user.document,
+        documentPublicId: user.documentPublicId,
+        documentResourceType: user.documentResourceType,
         notes: user.notes,
       },
     });
