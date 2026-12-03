@@ -7,6 +7,7 @@ import {
   signToken,
 } from "@/lib/auth";
 import { toErrorResponse } from "@/lib/server-error";
+import { toPublicUser } from "@/lib/user-fields";
 
 /**
  * POST /api/auth/login
@@ -55,8 +56,9 @@ export async function POST(req: NextRequest) {
 
     // Allow login with username / ID Number (case-insensitive)
     const lookup = username || email.toLowerCase();
+    const escaped = lookup.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const user = await User.findOne({
-      username: { $regex: `^${lookup.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i" },
+      username: { $regex: "^" + escaped + "$", $options: "i" },
     });
 
     if (!user) {
@@ -84,16 +86,7 @@ export async function POST(req: NextRequest) {
       token,
       role: "user",
       user: {
-        id: user._id.toString(),
-        fullName: user.fullName,
-        username: user.username,
-        phone: user.phone,
-        photo: user.photo,
-        photoPublicId: user.photoPublicId,
-        document: user.document,
-        documentPublicId: user.documentPublicId,
-        documentResourceType: user.documentResourceType,
-        notes: user.notes,
+        ...toPublicUser(user),
         role: "user",
       },
     });

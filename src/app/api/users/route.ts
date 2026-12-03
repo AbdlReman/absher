@@ -4,6 +4,7 @@ import { User } from "@/lib/models/User";
 import { getAuthFromRequest, hashPassword } from "@/lib/auth";
 import { uploadToCloudinary } from "@/lib/cloudinary";
 import { isDuplicateKeyError, toErrorResponse } from "@/lib/server-error";
+import { readOptionalFields, toPublicUser } from "@/lib/user-fields";
 
 /** Require admin JWT for user management */
 function requireAdmin(req: NextRequest) {
@@ -51,6 +52,7 @@ export async function POST(req: NextRequest) {
     const password = String(formData.get("password") || "");
     const phone = String(formData.get("phone") || "").trim();
     const notes = String(formData.get("notes") || "").trim();
+    const optional = readOptionalFields(formData);
     const photoFile = formData.get("photo") as File | null;
     const documentFile = formData.get("document") as File | null;
 
@@ -103,25 +105,10 @@ export async function POST(req: NextRequest) {
       document: documentUrl,
       documentPublicId,
       documentResourceType,
+      ...optional,
     });
 
-    return NextResponse.json(
-      {
-        user: {
-          id: user._id.toString(),
-          fullName: user.fullName,
-          username: user.username,
-          phone: user.phone,
-          photo: user.photo,
-          photoPublicId: user.photoPublicId,
-          document: user.document,
-          documentPublicId: user.documentPublicId,
-          documentResourceType: user.documentResourceType,
-          notes: user.notes,
-        },
-      },
-      { status: 201 }
-    );
+    return NextResponse.json({ user: toPublicUser(user) }, { status: 201 });
   } catch (err) {
     if (isDuplicateKeyError(err)) {
       return NextResponse.json(

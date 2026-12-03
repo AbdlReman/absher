@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/db";
 import { User } from "@/lib/models/User";
 import { getAuthFromRequest } from "@/lib/auth";
 import { toErrorResponse } from "@/lib/server-error";
+import { toPublicUser } from "@/lib/user-fields";
 
 /**
  * GET /api/users/me
@@ -23,20 +24,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    return NextResponse.json({
-      user: {
-        id: user._id.toString(),
-        fullName: user.fullName,
-        username: user.username,
-        phone: user.phone,
-        photo: user.photo,
-        photoPublicId: user.photoPublicId,
-        document: user.document,
-        documentPublicId: user.documentPublicId,
-        documentResourceType: user.documentResourceType,
-        notes: user.notes,
-      },
-    });
+    return NextResponse.json({ user: toPublicUser(user) });
   } catch (err) {
     return toErrorResponse("Get me error:", err);
   }

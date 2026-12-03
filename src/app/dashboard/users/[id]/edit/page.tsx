@@ -4,9 +4,14 @@ import { FormEvent, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { isPdfUrl } from "@/lib/media-url";
+import OptionalIdFields, {
+  EMPTY_OPTIONAL_ID,
+  OptionalIdValues,
+  appendOptionalFields,
+} from "@/components/OptionalIdFields";
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500";
+  "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-emerald-600";
 
 export default function EditUserPage() {
   const params = useParams();
@@ -18,6 +23,7 @@ export default function EditUserPage() {
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [optional, setOptional] = useState<OptionalIdValues>(EMPTY_OPTIONAL_ID);
   const [currentPhoto, setCurrentPhoto] = useState("");
   const [currentDocument, setCurrentDocument] = useState("");
   const [photo, setPhoto] = useState<File | null>(null);
@@ -35,12 +41,28 @@ export default function EditUserPage() {
           setError(data.error || "Failed to load user");
           return;
         }
-        setFullName(data.user.fullName || "");
-        setUsername(data.user.username || "");
-        setPhone(data.user.phone || "");
-        setNotes(data.user.notes || "");
-        setCurrentPhoto(data.user.photo || "");
-        setCurrentDocument(data.user.document || "");
+        const u = data.user;
+        setFullName(u.fullName || "");
+        setUsername(u.username || "");
+        setPhone(u.phone || "");
+        setNotes(u.notes || "");
+        setCurrentPhoto(u.photo || "");
+        setCurrentDocument(u.document || "");
+        setOptional({
+          nameArabic: u.nameArabic || "",
+          dateOfBirth: u.dateOfBirth || "",
+          nationality: u.nationality || "",
+          nationalityArabic: u.nationalityArabic || "",
+          religion: u.religion || "",
+          religionArabic: u.religionArabic || "",
+          occupation: u.occupation || "",
+          employerId: u.employerId || "",
+          placeOfIssue: u.placeOfIssue || "",
+          placeOfWork: u.placeOfWork || "",
+          employerName: u.employerName || "",
+          expiryDate: u.expiryDate || "",
+          versionNumber: u.versionNumber || "",
+        });
       } catch {
         setError("Unable to reach server");
       } finally {
@@ -61,6 +83,7 @@ export default function EditUserPage() {
       formData.append("username", username);
       formData.append("phone", phone);
       formData.append("notes", notes);
+      appendOptionalFields(formData, optional);
       if (password) formData.append("password", password);
       if (photo) formData.append("photo", photo);
       if (document) formData.append("document", document);
@@ -89,7 +112,7 @@ export default function EditUserPage() {
   }
 
   return (
-    <div className="max-w-xl">
+    <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold text-slate-900">Edit User</h1>
       <p className="mt-1 text-slate-500">Update user details</p>
 
@@ -199,9 +222,12 @@ export default function EditUserPage() {
           />
         </div>
 
+        <OptionalIdFields values={optional} onChange={setOptional} />
+
         <div>
           <label className="mb-1 block text-sm font-medium text-slate-700">
-            Basic Notes
+            Basic Notes{" "}
+            <span className="font-normal text-slate-400">(optional)</span>
           </label>
           <textarea
             value={notes}
@@ -221,7 +247,7 @@ export default function EditUserPage() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+            className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-60"
           >
             {loading ? "Saving..." : "Save Changes"}
           </button>

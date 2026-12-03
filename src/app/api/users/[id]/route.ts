@@ -7,6 +7,11 @@ import {
   uploadToCloudinary,
 } from "@/lib/cloudinary";
 import { isDuplicateKeyError, toErrorResponse } from "@/lib/server-error";
+import {
+  applyOptionalFields,
+  readOptionalFields,
+  toPublicUser,
+} from "@/lib/user-fields";
 
 function requireAdmin(req: NextRequest) {
   const auth = getAuthFromRequest(req);
@@ -63,12 +68,14 @@ export async function PUT(req: NextRequest, context: RouteContext) {
     const password = String(formData.get("password") || "");
     const phone = String(formData.get("phone") || "").trim();
     const notes = String(formData.get("notes") || "").trim();
+    const optional = readOptionalFields(formData);
     const photoFile = formData.get("photo") as File | null;
     const documentFile = formData.get("document") as File | null;
 
     if (fullName) user.fullName = fullName;
     if (phone) user.phone = phone;
     user.notes = notes;
+    applyOptionalFields(user, optional);
 
     if (username && username !== user.username) {
       const taken = await User.findOne({ username });
@@ -113,20 +120,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
 
     await user.save();
 
-    return NextResponse.json({
-      user: {
-        id: user._id.toString(),
-        fullName: user.fullName,
-        username: user.username,
-        phone: user.phone,
-        photo: user.photo,
-        photoPublicId: user.photoPublicId,
-        document: user.document,
-        documentPublicId: user.documentPublicId,
-        documentResourceType: user.documentResourceType,
-        notes: user.notes,
-      },
-    });
+    return NextResponse.json({ user: toPublicUser(user) });
   } catch (err) {
     if (isDuplicateKeyError(err)) {
       return NextResponse.json(
