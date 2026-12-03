@@ -53,13 +53,15 @@ export async function POST(req: NextRequest) {
 
     await connectDB();
 
-    // Allow login with username field (ID Number) or email-like identifier
+    // Allow login with username / ID Number (case-insensitive)
     const lookup = username || email.toLowerCase();
-    const user = await User.findOne({ username: lookup });
+    const user = await User.findOne({
+      username: { $regex: `^${lookup.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i" },
+    });
 
     if (!user) {
       return NextResponse.json(
-        { error: "Invalid credentials" },
+        { error: "Invalid username or password" },
         { status: 401 }
       );
     }
@@ -67,7 +69,7 @@ export async function POST(req: NextRequest) {
     const valid = await comparePassword(password, user.password);
     if (!valid) {
       return NextResponse.json(
-        { error: "Invalid credentials" },
+        { error: "Invalid username or password" },
         { status: 401 }
       );
     }
