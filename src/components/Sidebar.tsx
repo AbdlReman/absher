@@ -8,7 +8,6 @@ const links = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/dashboard/users", label: "Users" },
   { href: "/dashboard/users/new", label: "Add User" },
-  { href: "/dashboard/download", label: "Download APK" },
 ];
 
 export default function Sidebar() {

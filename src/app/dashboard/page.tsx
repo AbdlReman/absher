@@ -42,16 +42,6 @@ export default function DashboardPage() {
           <p className="text-sm text-slate-500">Quick action</p>
           <p className="mt-2 text-lg font-medium text-slate-900">Add User →</p>
         </Link>
-
-        <Link
-          href="/dashboard/download"
-          className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-400"
-        >
-          <p className="text-sm text-slate-500">Mobile app</p>
-          <p className="mt-2 text-lg font-medium text-slate-900">
-            Download APK →
-          </p>
-        </Link>
       </div>
     </div>
   );
