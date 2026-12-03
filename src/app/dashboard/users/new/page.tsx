@@ -9,8 +9,7 @@ import OptionalIdFields, {
   appendOptionalFields,
 } from "@/components/OptionalIdFields";
 
-const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-emerald-600";
+const inputClass = "admin-input";
 
 export default function NewUserPage() {
   const router = useRouter();
@@ -62,17 +61,17 @@ export default function NewUserPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-2xl font-semibold text-slate-900">Add User</h1>
-      <p className="mt-1 text-slate-500">
+      <h1 className="text-2xl font-extrabold text-gray-900">Add User</h1>
+      <p className="mt-1 text-gray-500">
         Create a new mobile app user account
       </p>
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="admin-card mt-6 space-y-4 p-6 md:p-7"
       >
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Full Name
           </label>
           <input
@@ -85,7 +84,7 @@ export default function NewUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Username / ID Number
           </label>
           <input
@@ -98,7 +97,7 @@ export default function NewUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Password
           </label>
           <input
@@ -112,7 +111,7 @@ export default function NewUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Phone
           </label>
           <input
@@ -125,29 +124,29 @@ export default function NewUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Photo
           </label>
           <input
             type="file"
             accept="image/*"
             onChange={(e) => setPhoto(e.target.files?.[0] || null)}
-            className="block w-full text-sm text-slate-600"
+            className="block w-full text-sm text-gray-600"
           />
-          <p className="mt-1 text-xs text-slate-400">Uploaded to Cloudinary</p>
+          <p className="mt-1 text-xs text-gray-400">Uploaded to Cloudinary</p>
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Document (image or PDF)
           </label>
           <input
             type="file"
             accept="image/*,.pdf,application/pdf"
             onChange={(e) => setDocument(e.target.files?.[0] || null)}
-            className="block w-full text-sm text-slate-600"
+            className="block w-full text-sm text-gray-600"
           />
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-gray-400">
             ID image or PDF — uploaded to Cloudinary
           </p>
         </div>
@@ -155,9 +154,9 @@ export default function NewUserPage() {
         <OptionalIdFields values={optional} onChange={setOptional} />
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Basic Notes{" "}
-            <span className="font-normal text-slate-400">(optional)</span>
+            <span className="font-normal text-gray-400">(optional)</span>
           </label>
           <textarea
             value={notes}
@@ -169,7 +168,7 @@ export default function NewUserPage() {
         </div>
 
         {error && (
-          <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">
             {error}
           </p>
         )}
@@ -178,14 +177,14 @@ export default function NewUserPage() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-60"
+            className="admin-btn-primary"
           >
             {loading ? "Saving..." : "Create User"}
           </button>
           <button
             type="button"
             onClick={() => router.back()}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            className="admin-btn-ghost"
           >
             Cancel
           </button>

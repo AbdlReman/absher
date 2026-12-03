@@ -10,8 +10,7 @@ import OptionalIdFields, {
   appendOptionalFields,
 } from "@/components/OptionalIdFields";
 
-const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-emerald-600";
+const inputClass = "admin-input";
 
 export default function EditUserPage() {
   const params = useParams();
@@ -108,20 +107,20 @@ export default function EditUserPage() {
   }
 
   if (fetching) {
-    return <p className="text-slate-500">Loading user...</p>;
+    return <p className="text-gray-500">Loading user...</p>;
   }
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-2xl font-semibold text-slate-900">Edit User</h1>
-      <p className="mt-1 text-slate-500">Update user details</p>
+      <h1 className="text-2xl font-extrabold text-gray-900">Edit User</h1>
+      <p className="mt-1 text-gray-500">Update user details</p>
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="admin-card mt-6 space-y-4 p-6 md:p-7"
       >
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Full Name
           </label>
           <input
@@ -133,7 +132,7 @@ export default function EditUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Username / ID Number
           </label>
           <input
@@ -145,9 +144,9 @@ export default function EditUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Password{" "}
-            <span className="font-normal text-slate-400">
+            <span className="font-normal text-gray-400">
               (leave blank to keep current)
             </span>
           </label>
@@ -161,7 +160,7 @@ export default function EditUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Phone
           </label>
           <input
@@ -173,7 +172,7 @@ export default function EditUserPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Photo
           </label>
           {currentPhoto && (
@@ -181,19 +180,19 @@ export default function EditUserPage() {
             <img
               src={currentPhoto}
               alt="Current photo"
-              className="mb-2 h-16 w-16 rounded-full object-cover"
+              className="mb-2 h-16 w-16 rounded-xl object-cover ring-2 ring-absher-muted"
             />
           )}
           <input
             type="file"
             accept="image/*"
             onChange={(e) => setPhoto(e.target.files?.[0] || null)}
-            className="block w-full text-sm text-slate-600"
+            className="block w-full text-sm text-gray-600"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Document (image or PDF)
           </label>
           {currentDocument &&
@@ -202,7 +201,7 @@ export default function EditUserPage() {
                 href={currentDocument}
                 target="_blank"
                 rel="noreferrer"
-                className="mb-2 inline-block text-sm text-slate-700 underline"
+                className="mb-2 inline-block text-sm font-medium text-absher underline"
               >
                 View current PDF
               </a>
@@ -211,23 +210,23 @@ export default function EditUserPage() {
               <img
                 src={currentDocument}
                 alt="Current document"
-                className="mb-2 h-24 w-auto max-w-full rounded-lg border border-slate-200 object-contain"
+                className="mb-2 h-24 w-auto max-w-full rounded-xl border border-gray-200 object-contain"
               />
             ))}
           <input
             type="file"
             accept="image/*,.pdf,application/pdf"
             onChange={(e) => setDocument(e.target.files?.[0] || null)}
-            className="block w-full text-sm text-slate-600"
+            className="block w-full text-sm text-gray-600"
           />
         </div>
 
         <OptionalIdFields values={optional} onChange={setOptional} />
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
             Basic Notes{" "}
-            <span className="font-normal text-slate-400">(optional)</span>
+            <span className="font-normal text-gray-400">(optional)</span>
           </label>
           <textarea
             value={notes}
@@ -238,7 +237,7 @@ export default function EditUserPage() {
         </div>
 
         {error && (
-          <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">
             {error}
           </p>
         )}
@@ -247,14 +246,14 @@ export default function EditUserPage() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-60"
+            className="admin-btn-primary"
           >
             {loading ? "Saving..." : "Save Changes"}
           </button>
           <button
             type="button"
             onClick={() => router.back()}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            className="admin-btn-ghost"
           >
             Cancel
           </button>

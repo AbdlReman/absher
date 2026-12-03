@@ -32,8 +32,7 @@ export const EMPTY_OPTIONAL_ID: OptionalIdValues = {
   versionNumber: "",
 };
 
-const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-emerald-600";
+const inputClass = "admin-input";
 
 type FieldDef = {
   key: keyof OptionalIdValues;
@@ -84,12 +83,10 @@ export default function OptionalIdFields({ values, onChange }: Props) {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-dashed border-emerald-200 bg-emerald-50/40 p-4">
+    <div className="space-y-4 rounded-2xl border border-dashed border-absher/30 bg-absher-muted/50 p-5">
       <div>
-        <h2 className="text-sm font-semibold text-emerald-900">
-          Resident ID details
-        </h2>
-        <p className="mt-0.5 text-xs text-emerald-700/80">
+        <h2 className="text-sm font-bold text-absher">Resident ID details</h2>
+        <p className="mt-0.5 text-xs text-absher/80">
           All fields below are optional — shown on the Absher digital ID card
         </p>
       </div>
@@ -97,9 +94,9 @@ export default function OptionalIdFields({ values, onChange }: Props) {
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map((field) => (
           <div key={field.key}>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
+            <label className="mb-1.5 block text-sm font-semibold text-gray-700">
               {field.label}{" "}
-              <span className="font-normal text-slate-400">(optional)</span>
+              <span className="font-normal text-gray-400">(optional)</span>
             </label>
             <input
               value={values[field.key]}

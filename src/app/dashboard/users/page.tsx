@@ -13,6 +13,7 @@ type UserRow = {
   photo?: string;
   document?: string;
   notes?: string;
+  nationality?: string;
 };
 
 export default function UsersPage() {
@@ -58,46 +59,43 @@ export default function UsersPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Users</h1>
-          <p className="mt-1 text-slate-500">Manage mobile app users</p>
+          <h1 className="text-2xl font-extrabold text-gray-900">Users</h1>
+          <p className="mt-1 text-gray-500">Manage mobile app users</p>
         </div>
-        <Link
-          href="/dashboard/users/new"
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
-        >
+        <Link href="/dashboard/users/new" className="admin-btn-primary">
           Add User
         </Link>
       </div>
 
       {error && (
-        <p className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">
           {error}
         </p>
       )}
 
-      <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="admin-card mt-6 overflow-x-auto">
         <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+          <thead className="border-b border-gray-100 bg-absher-muted/60 text-absher">
             <tr>
-              <th className="px-4 py-3 font-medium">Photo</th>
-              <th className="px-4 py-3 font-medium">Document</th>
-              <th className="px-4 py-3 font-medium">Full Name</th>
-              <th className="px-4 py-3 font-medium">Username / ID</th>
-              <th className="px-4 py-3 font-medium">Phone</th>
-              <th className="px-4 py-3 font-medium">Notes</th>
-              <th className="px-4 py-3 font-medium">Actions</th>
+              <th className="px-4 py-3.5 font-semibold">Photo</th>
+              <th className="px-4 py-3.5 font-semibold">Document</th>
+              <th className="px-4 py-3.5 font-semibold">Full Name</th>
+              <th className="px-4 py-3.5 font-semibold">ID Number</th>
+              <th className="px-4 py-3.5 font-semibold">Phone</th>
+              <th className="px-4 py-3.5 font-semibold">Nationality</th>
+              <th className="px-4 py-3.5 font-semibold">Actions</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={7} className="px-4 py-10 text-center text-gray-400">
                   Loading...
                 </td>
               </tr>
             ) : users.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={7} className="px-4 py-10 text-center text-gray-400">
                   No users yet. Add your first user.
                 </td>
               </tr>
@@ -105,7 +103,7 @@ export default function UsersPage() {
               users.map((user) => (
                 <tr
                   key={user._id}
-                  className="border-b border-slate-100 last:border-0"
+                  className="border-b border-gray-50 last:border-0 hover:bg-absher-muted/30"
                 >
                   <td className="px-4 py-3">
                     {user.photo ? (
@@ -113,10 +111,10 @@ export default function UsersPage() {
                       <img
                         src={user.photo}
                         alt={user.fullName}
-                        className="h-10 w-10 rounded-full object-cover"
+                        className="h-10 w-10 rounded-xl object-cover ring-2 ring-absher-muted"
                       />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-xs text-slate-500">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-absher-muted text-xs font-semibold text-absher">
                         N/A
                       </div>
                     )}
@@ -128,7 +126,7 @@ export default function UsersPage() {
                           href={user.document}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-sm text-slate-700 underline"
+                          className="text-sm font-medium text-absher underline"
                         >
                           PDF
                         </a>
@@ -137,33 +135,35 @@ export default function UsersPage() {
                         <img
                           src={user.document}
                           alt="Document"
-                          className="h-10 w-14 rounded object-cover"
+                          className="h-10 w-14 rounded-lg object-cover"
                         />
                       )
                     ) : (
-                      <span className="text-xs text-slate-400">—</span>
+                      <span className="text-xs text-gray-400">—</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 font-medium text-slate-900">
+                  <td className="px-4 py-3 font-semibold text-gray-900">
                     {user.fullName}
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{user.username}</td>
-                  <td className="px-4 py-3 text-slate-600">{user.phone}</td>
-                  <td className="max-w-[200px] truncate px-4 py-3 text-slate-500">
-                    {user.notes || "—"}
+                  <td className="px-4 py-3 font-medium text-absher">
+                    {user.username}
+                  </td>
+                  <td className="px-4 py-3 text-gray-600">{user.phone}</td>
+                  <td className="px-4 py-3 text-gray-500">
+                    {user.nationality || "—"}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
                       <Link
                         href={`/dashboard/users/${user._id}/edit`}
-                        className="rounded-md border border-slate-300 px-2.5 py-1 text-xs hover:bg-slate-50"
+                        className="rounded-lg border border-absher/25 bg-absher-muted px-2.5 py-1 text-xs font-semibold text-absher hover:bg-absher hover:text-white"
                       >
                         Edit
                       </Link>
                       <button
                         type="button"
                         onClick={() => handleDelete(user._id, user.fullName)}
-                        className="rounded-md border border-red-200 px-2.5 py-1 text-xs text-red-600 hover:bg-red-50"
+                        className="rounded-lg border border-red-200 px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-50"
                       >
                         Delete
                       </button>
