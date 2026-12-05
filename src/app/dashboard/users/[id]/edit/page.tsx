@@ -48,17 +48,22 @@ export default function EditUserPage() {
         setCurrentPhoto(u.photo || "");
         setCurrentDocument(u.document || "");
         setOptional({
-          nameArabic: u.nameArabic || "",
           dateOfBirth: u.dateOfBirth || "",
+          gender: u.gender || "",
           nationality: u.nationality || "",
-          nationalityArabic: u.nationalityArabic || "",
           religion: u.religion || "",
-          religionArabic: u.religionArabic || "",
+          maritalStatus: u.maritalStatus || "",
+          bloodType: u.bloodType || "",
           occupation: u.occupation || "",
           employerId: u.employerId || "",
+          employerName: u.employerName || "",
           placeOfIssue: u.placeOfIssue || "",
           placeOfWork: u.placeOfWork || "",
-          employerName: u.employerName || "",
+          city: u.city || "",
+          address: u.address || "",
+          passportNumber: u.passportNumber || "",
+          identityType: u.identityType || "",
+          issueDate: u.issueDate || "",
           expiryDate: u.expiryDate || "",
           versionNumber: u.versionNumber || "",
         });

@@ -1,33 +1,43 @@
 "use client";
 
 export type OptionalIdValues = {
-  nameArabic: string;
   dateOfBirth: string;
+  gender: string;
   nationality: string;
-  nationalityArabic: string;
   religion: string;
-  religionArabic: string;
+  maritalStatus: string;
+  bloodType: string;
   occupation: string;
   employerId: string;
+  employerName: string;
   placeOfIssue: string;
   placeOfWork: string;
-  employerName: string;
+  city: string;
+  address: string;
+  passportNumber: string;
+  identityType: string;
+  issueDate: string;
   expiryDate: string;
   versionNumber: string;
 };
 
 export const EMPTY_OPTIONAL_ID: OptionalIdValues = {
-  nameArabic: "",
   dateOfBirth: "",
+  gender: "",
   nationality: "",
-  nationalityArabic: "",
   religion: "",
-  religionArabic: "",
+  maritalStatus: "",
+  bloodType: "",
   occupation: "",
   employerId: "",
+  employerName: "",
   placeOfIssue: "",
   placeOfWork: "",
-  employerName: "",
+  city: "",
+  address: "",
+  passportNumber: "",
+  identityType: "",
+  issueDate: "",
   expiryDate: "",
   versionNumber: "",
 };
@@ -41,16 +51,16 @@ type FieldDef = {
 };
 
 const FIELDS: FieldDef[] = [
-  { key: "nameArabic", label: "Name (Arabic)", placeholder: "علي زمان غازي" },
   { key: "dateOfBirth", label: "Date of Birth", placeholder: "1993/01/01" },
+  { key: "gender", label: "Gender", placeholder: "Male / Female" },
   { key: "nationality", label: "Nationality", placeholder: "Pakistan" },
-  {
-    key: "nationalityArabic",
-    label: "Nationality (Arabic)",
-    placeholder: "باكستان",
-  },
   { key: "religion", label: "Religion", placeholder: "Islam" },
-  { key: "religionArabic", label: "Religion (Arabic)", placeholder: "الإسلام" },
+  {
+    key: "maritalStatus",
+    label: "Marital Status",
+    placeholder: "Single / Married",
+  },
+  { key: "bloodType", label: "Blood Type", placeholder: "O+" },
   {
     key: "occupation",
     label: "Occupation / Profession",
@@ -58,16 +68,29 @@ const FIELDS: FieldDef[] = [
   },
   { key: "employerId", label: "Employer ID Number", placeholder: "700xxxxxxx" },
   {
+    key: "employerName",
+    label: "Employer Name",
+    placeholder: "Company name",
+  },
+  {
     key: "placeOfIssue",
     label: "Place of Issue",
     placeholder: "Jazeerat Al-Sulayyil",
   },
   { key: "placeOfWork", label: "Place of Work", placeholder: "Riyadh Region" },
+  { key: "city", label: "City", placeholder: "Riyadh" },
+  { key: "address", label: "Address", placeholder: "Street, district..." },
   {
-    key: "employerName",
-    label: "Employer Name",
-    placeholder: "Company name",
+    key: "passportNumber",
+    label: "Passport Number",
+    placeholder: "PAxxxxxxx",
   },
+  {
+    key: "identityType",
+    label: "Identity Type",
+    placeholder: "Resident ID / Iqama",
+  },
+  { key: "issueDate", label: "Issue Date", placeholder: "2022/05/17" },
   { key: "expiryDate", label: "Expiry Date", placeholder: "2027/05/17" },
   { key: "versionNumber", label: "Version Number", placeholder: "Version 1" },
 ];
@@ -87,13 +110,16 @@ export default function OptionalIdFields({ values, onChange }: Props) {
       <div>
         <h2 className="text-sm font-bold text-absher">Resident ID details</h2>
         <p className="mt-0.5 text-xs text-absher/80">
-          All fields below are optional — shown on the Absher digital ID card
+          English fields only — all optional, shown on the digital ID card
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map((field) => (
-          <div key={field.key}>
+          <div
+            key={field.key}
+            className={field.key === "address" ? "sm:col-span-2" : undefined}
+          >
             <label className="mb-1.5 block text-sm font-semibold text-gray-700">
               {field.label}{" "}
               <span className="font-normal text-gray-400">(optional)</span>

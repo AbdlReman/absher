@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
-/** Mobile app user document — optional fields power Absher ID / home UI */
+/** Mobile app user document — optional English fields for Absher ID / home UI */
 export interface IUser extends Document {
   fullName: string;
   username: string; // also used as ID Number
@@ -12,18 +12,23 @@ export interface IUser extends Document {
   documentPublicId?: string;
   documentResourceType?: string;
   notes?: string;
-  // Optional Resident ID / profile fields
-  nameArabic?: string;
+  // Optional Resident ID / profile fields (English only)
   dateOfBirth?: string;
+  gender?: string;
   nationality?: string;
-  nationalityArabic?: string;
   religion?: string;
-  religionArabic?: string;
+  maritalStatus?: string;
+  bloodType?: string;
   occupation?: string;
   employerId?: string;
+  employerName?: string;
   placeOfIssue?: string;
   placeOfWork?: string;
-  employerName?: string;
+  city?: string;
+  address?: string;
+  passportNumber?: string;
+  identityType?: string;
+  issueDate?: string;
   expiryDate?: string;
   versionNumber?: string;
   createdAt: Date;
@@ -48,17 +53,22 @@ const UserSchema = new Schema<IUser>(
     documentPublicId: { type: String, default: "" },
     documentResourceType: { type: String, default: "" },
     notes: { type: String, default: "" },
-    nameArabic: { type: String, default: "" },
     dateOfBirth: { type: String, default: "" },
+    gender: { type: String, default: "" },
     nationality: { type: String, default: "" },
-    nationalityArabic: { type: String, default: "" },
     religion: { type: String, default: "" },
-    religionArabic: { type: String, default: "" },
+    maritalStatus: { type: String, default: "" },
+    bloodType: { type: String, default: "" },
     occupation: { type: String, default: "" },
     employerId: { type: String, default: "" },
+    employerName: { type: String, default: "" },
     placeOfIssue: { type: String, default: "" },
     placeOfWork: { type: String, default: "" },
-    employerName: { type: String, default: "" },
+    city: { type: String, default: "" },
+    address: { type: String, default: "" },
+    passportNumber: { type: String, default: "" },
+    identityType: { type: String, default: "" },
+    issueDate: { type: String, default: "" },
     expiryDate: { type: String, default: "" },
     versionNumber: { type: String, default: "" },
   },

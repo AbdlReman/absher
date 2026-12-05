@@ -1,25 +1,32 @@
 import type { IUser } from "@/lib/models/User";
 
-/** Optional Absher ID card fields (all optional in admin forms) */
+/** Optional Absher ID card fields — English only */
 export const OPTIONAL_USER_FIELDS = [
-  "nameArabic",
   "dateOfBirth",
+  "gender",
   "nationality",
-  "nationalityArabic",
   "religion",
-  "religionArabic",
+  "maritalStatus",
+  "bloodType",
   "occupation",
   "employerId",
+  "employerName",
   "placeOfIssue",
   "placeOfWork",
-  "employerName",
+  "city",
+  "address",
+  "passportNumber",
+  "identityType",
+  "issueDate",
   "expiryDate",
   "versionNumber",
 ] as const;
 
 export type OptionalUserField = (typeof OPTIONAL_USER_FIELDS)[number];
 
-export function readOptionalFields(formData: FormData): Record<OptionalUserField, string> {
+export function readOptionalFields(
+  formData: FormData
+): Record<OptionalUserField, string> {
   const out = {} as Record<OptionalUserField, string>;
   for (const key of OPTIONAL_USER_FIELDS) {
     out[key] = String(formData.get(key) || "").trim();
@@ -49,17 +56,22 @@ export function toPublicUser(user: IUser) {
     documentPublicId: user.documentPublicId || "",
     documentResourceType: user.documentResourceType || "",
     notes: user.notes || "",
-    nameArabic: user.nameArabic || "",
     dateOfBirth: user.dateOfBirth || "",
+    gender: user.gender || "",
     nationality: user.nationality || "",
-    nationalityArabic: user.nationalityArabic || "",
     religion: user.religion || "",
-    religionArabic: user.religionArabic || "",
+    maritalStatus: user.maritalStatus || "",
+    bloodType: user.bloodType || "",
     occupation: user.occupation || "",
     employerId: user.employerId || "",
+    employerName: user.employerName || "",
     placeOfIssue: user.placeOfIssue || "",
     placeOfWork: user.placeOfWork || "",
-    employerName: user.employerName || "",
+    city: user.city || "",
+    address: user.address || "",
+    passportNumber: user.passportNumber || "",
+    identityType: user.identityType || "",
+    issueDate: user.issueDate || "",
     expiryDate: user.expiryDate || "",
     versionNumber: user.versionNumber || "",
   };
