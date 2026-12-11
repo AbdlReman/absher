@@ -71,6 +71,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
     const optional = readOptionalFields(formData);
     const photoFile = formData.get("photo") as File | null;
     const documentFile = formData.get("document") as File | null;
+    const document2File = formData.get("document2") as File | null;
 
     if (fullName) user.fullName = fullName;
     if (phone) user.phone = phone;
@@ -118,6 +119,22 @@ export async function PUT(req: NextRequest, context: RouteContext) {
       }
     }
 
+    if (document2File && document2File.size > 0) {
+      const uploaded = await uploadToCloudinary(
+        document2File,
+        "absher/documents",
+        "document"
+      );
+      const previousId = user.document2PublicId;
+      const previousType = user.document2ResourceType || "image";
+      user.document2 = uploaded.secureUrl;
+      user.document2PublicId = uploaded.publicId;
+      user.document2ResourceType = uploaded.resourceType;
+      if (previousId && previousId !== uploaded.publicId) {
+        await destroyCloudinaryAsset(previousId, previousType);
+      }
+    }
+
     await user.save();
 
     return NextResponse.json({ user: toPublicUser(user) });
@@ -150,6 +167,12 @@ export async function DELETE(req: NextRequest, context: RouteContext) {
 
     if (user.photoPublicId) {
       await destroyCloudinaryAsset(user.photoPublicId, "image");
+    }
+    if (user.document2PublicId) {
+      await destroyCloudinaryAsset(
+        user.document2PublicId,
+        user.document2ResourceType || "image"
+      );
     }
     if (user.documentPublicId) {
       await destroyCloudinaryAsset(

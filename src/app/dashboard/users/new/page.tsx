@@ -21,6 +21,7 @@ export default function NewUserPage() {
   const [optional, setOptional] = useState<OptionalIdValues>(EMPTY_OPTIONAL_ID);
   const [photo, setPhoto] = useState<File | null>(null);
   const [document, setDocument] = useState<File | null>(null);
+  const [document2, setDocument2] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -39,6 +40,7 @@ export default function NewUserPage() {
       appendOptionalFields(formData, optional);
       if (photo) formData.append("photo", photo);
       if (document) formData.append("document", document);
+      if (document2) formData.append("document2", document2);
 
       const res = await apiFetch("/api/users", {
         method: "POST",
@@ -138,7 +140,7 @@ export default function NewUserPage() {
 
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-gray-700">
-            Document (image or PDF)
+            Document 1 (image or PDF)
           </label>
           <input
             type="file"
@@ -148,6 +150,21 @@ export default function NewUserPage() {
           />
           <p className="mt-1 text-xs text-gray-400">
             ID image or PDF — uploaded to Cloudinary
+          </p>
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+            Document 2 (image or PDF)
+          </label>
+          <input
+            type="file"
+            accept="image/*,.pdf,application/pdf"
+            onChange={(e) => setDocument2(e.target.files?.[0] || null)}
+            className="block w-full text-sm text-gray-600"
+          />
+          <p className="mt-1 text-xs text-gray-400">
+            Second document — shown beside Document 1 in the app
           </p>
         </div>
 

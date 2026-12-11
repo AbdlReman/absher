@@ -25,8 +25,10 @@ export default function EditUserPage() {
   const [optional, setOptional] = useState<OptionalIdValues>(EMPTY_OPTIONAL_ID);
   const [currentPhoto, setCurrentPhoto] = useState("");
   const [currentDocument, setCurrentDocument] = useState("");
+  const [currentDocument2, setCurrentDocument2] = useState("");
   const [photo, setPhoto] = useState<File | null>(null);
   const [document, setDocument] = useState<File | null>(null);
+  const [document2, setDocument2] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
@@ -47,6 +49,7 @@ export default function EditUserPage() {
         setNotes(u.notes || "");
         setCurrentPhoto(u.photo || "");
         setCurrentDocument(u.document || "");
+        setCurrentDocument2(u.document2 || "");
         setOptional({
           dateOfBirth: u.dateOfBirth || "",
           gender: u.gender || "",
@@ -91,6 +94,7 @@ export default function EditUserPage() {
       if (password) formData.append("password", password);
       if (photo) formData.append("photo", photo);
       if (document) formData.append("document", document);
+      if (document2) formData.append("document2", document2);
 
       const res = await apiFetch(`/api/users/${id}`, {
         method: "PUT",
@@ -198,7 +202,7 @@ export default function EditUserPage() {
 
         <div>
           <label className="mb-1.5 block text-sm font-semibold text-gray-700">
-            Document (image or PDF)
+            Document 1 (image or PDF)
           </label>
           {currentDocument &&
             (isPdfUrl(currentDocument) ? (
@@ -222,6 +226,36 @@ export default function EditUserPage() {
             type="file"
             accept="image/*,.pdf,application/pdf"
             onChange={(e) => setDocument(e.target.files?.[0] || null)}
+            className="block w-full text-sm text-gray-600"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+            Document 2 (image or PDF)
+          </label>
+          {currentDocument2 &&
+            (isPdfUrl(currentDocument2) ? (
+              <a
+                href={currentDocument2}
+                target="_blank"
+                rel="noreferrer"
+                className="mb-2 inline-block text-sm font-medium text-absher underline"
+              >
+                View current PDF
+              </a>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={currentDocument2}
+                alt="Current document 2"
+                className="mb-2 h-24 w-auto max-w-full rounded-xl border border-gray-200 object-contain"
+              />
+            ))}
+          <input
+            type="file"
+            accept="image/*,.pdf,application/pdf"
+            onChange={(e) => setDocument2(e.target.files?.[0] || null)}
             className="block w-full text-sm text-gray-600"
           />
         </div>

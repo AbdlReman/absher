@@ -55,6 +55,7 @@ export async function POST(req: NextRequest) {
     const optional = readOptionalFields(formData);
     const photoFile = formData.get("photo") as File | null;
     const documentFile = formData.get("document") as File | null;
+    const document2File = formData.get("document2") as File | null;
 
     if (!fullName || !username || !password || !phone) {
       return NextResponse.json(
@@ -93,6 +94,20 @@ export async function POST(req: NextRequest) {
       documentResourceType = uploaded.resourceType;
     }
 
+    let document2Url = "";
+    let document2PublicId = "";
+    let document2ResourceType = "";
+    if (document2File && document2File.size > 0) {
+      const uploaded = await uploadToCloudinary(
+        document2File,
+        "absher/documents",
+        "document"
+      );
+      document2Url = uploaded.secureUrl;
+      document2PublicId = uploaded.publicId;
+      document2ResourceType = uploaded.resourceType;
+    }
+
     const hashed = await hashPassword(password);
     const user = await User.create({
       fullName,
@@ -105,6 +120,9 @@ export async function POST(req: NextRequest) {
       document: documentUrl,
       documentPublicId,
       documentResourceType,
+      document2: document2Url,
+      document2PublicId,
+      document2ResourceType,
       ...optional,
     });
 

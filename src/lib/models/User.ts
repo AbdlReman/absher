@@ -11,6 +11,9 @@ export interface IUser extends Document {
   document?: string;
   documentPublicId?: string;
   documentResourceType?: string;
+  document2?: string;
+  document2PublicId?: string;
+  document2ResourceType?: string;
   notes?: string;
   // Optional Resident ID / profile fields (English only)
   dateOfBirth?: string;
@@ -52,6 +55,9 @@ const UserSchema = new Schema<IUser>(
     document: { type: String, default: "" },
     documentPublicId: { type: String, default: "" },
     documentResourceType: { type: String, default: "" },
+    document2: { type: String, default: "" },
+    document2PublicId: { type: String, default: "" },
+    document2ResourceType: { type: String, default: "" },
     notes: { type: String, default: "" },
     dateOfBirth: { type: String, default: "" },
     gender: { type: String, default: "" },
